@@ -1,0 +1,66 @@
+
+const economia = {};
+
+function crearCuenta(id) {
+  if (!economia[id]) {
+    economia[id] = {
+      saldo: 100,
+      banco: 0,
+      inventario: []
+    };
+  }
+}
+
+function consultarSaldo(id) {
+  crearCuenta(id);
+  return `💰 Saldo: ${economia[id].saldo} Puntos Supremos`;
+}
+
+function depositar(id, cantidad) {
+  crearCuenta(id);
+
+  if (!Number.isInteger(cantidad) || cantidad <= 0) {
+    return "Cantidad inválida.";
+  }
+
+  if (economia[id].saldo < cantidad) {
+    return "No tienes suficientes puntos.";
+  }
+
+  economia[id].saldo -= cantidad;
+  economia[id].banco += cantidad;
+
+  return "🏦 Depósito realizado.";
+}
+
+function retirar(id, cantidad) {
+  crearCuenta(id);
+
+  if (!Number.isInteger(cantidad) || cantidad <= 0) {
+    return "Cantidad inválida.";
+  }
+
+  if (economia[id].banco < cantidad) {
+    return "Saldo bancario insuficiente.";
+  }
+
+  economia[id].banco -= cantidad;
+  economia[id].saldo += cantidad;
+
+  return "💰 Retiro realizado.";
+}
+
+function recompensa(id) {
+  crearCuenta(id);
+  economia[id].saldo += 50;
+
+  return "🎁 Has recibido 50 Puntos Supremos.";
+}
+
+module.exports = {
+  economia,
+  consultarSaldo,
+  depositar,
+  retirar,
+  recompensa
+};
