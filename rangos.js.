@@ -1,0 +1,43 @@
+
+const rangos = [
+  "Novato",
+  "Aprendiz",
+  "Estudiante",
+  "Avanzado",
+  "Élite",
+  "Maestro",
+  "Gran Maestro",
+  "Supremo",
+  "Divino",
+  "Emperador"
+];
+
+const solicitudes = {};
+
+function solicitarAscenso(id, rangoActual) {
+  const posicion = rangos.indexOf(rangoActual);
+
+  if (posicion === -1 || posicion === rangos.length - 1) {
+    return "No puedes solicitar otro ascenso.";
+  }
+
+  solicitudes[id] = rangos[posicion + 1];
+
+  return `👑 Solicitud enviada para alcanzar ${solicitudes[id]}. Espera la aprobación del director.`;
+}
+
+function aprobarAscenso(id) {
+  if (!solicitudes[id]) return "No hay solicitudes pendientes.";
+
+  const nuevoRango = solicitudes[id];
+  delete solicitudes[id];
+
+  return `⭐ Ascenso aprobado. Nuevo rango: ${nuevoRango}`;
+}
+
+module.exports = {
+  rangos,
+  solicitudes,
+  solicitarAscenso,
+  aprobarAscenso
+};
